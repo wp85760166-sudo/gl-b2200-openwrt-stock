@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       openwrt_tag:
-        description: 'OpenWrt 版本标签或分支 (如 v25.12.6 或 openwrt-25.12)'
+        description: 'OpenWrt 版本标签或分支 (如 v25.12.7 或 openwrt-25.12)'
         required: true
-        default: 'v25.12.6'
+        default: 'v25.12.7'
 
 permissions:
   contents: write
@@ -51,9 +51,9 @@ jobs:
         working-directory: openwrt
         run: |
           cat << 'EOF' > .config
-          CONFIG_TARGET_qualcommax=y
-          CONFIG_TARGET_qualcommax_ipq40xx=y
-          CONFIG_TARGET_qualcommax_ipq40xx_DEVICE_glinet_gl-b2200=y
+          CONFIG_TARGET_ipq40xx=y
+          CONFIG_TARGET_ipq40xx_generic=y
+          CONFIG_TARGET_ipq40xx_generic_DEVICE_glinet_gl-b2200=y
           CONFIG_PACKAGE_luci=y
           CONFIG_PACKAGE_luci-ssl=y
           CONFIG_PACKAGE_luci-i18n-base-zh-cn=y
@@ -75,8 +75,8 @@ jobs:
       - name: Organize build artifacts
         run: |
           mkdir -p release_files
-          cp -v openwrt/bin/targets/qualcommax/ipq40xx/*gl-b2200* release_files/ || true
-          cp -v openwrt/bin/targets/qualcommax/ipq40xx/sha256sums release_files/ || true
+          cp -v openwrt/bin/targets/ipq40xx/generic/*gl-b2200* release_files/ || true
+          cp -v openwrt/bin/targets/ipq40xx/generic/sha256sums release_files/ || true
           ls -lh release_files/
 
       - name: Upload to GitHub Releases
