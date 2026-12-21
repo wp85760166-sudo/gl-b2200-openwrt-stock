@@ -38,8 +38,11 @@ jobs:
             upx-ucl unzip vim wget xmlto xxd zlib1g-dev zstd
 
       - name: Clone official OpenWrt source
+        env:
+          REPO_HOST: github.com
+          REPO_PATH: openwrt/openwrt.git
         run: |
-          git clone --depth 1 --branch ${{ github.event.inputs.openwrt_tag }} https://github.com openwrt
+          git clone --depth 1 --branch ${{ github.event.inputs.openwrt_tag }} https://${REPO_HOST}/${REPO_PATH} openwrt
 
       - name: Update and install feeds
         working-directory: openwrt
